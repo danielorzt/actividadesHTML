@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taller HTML - 12 Ejercicios</title>
+    <style>
+        :root {
+            --background: 0 0% 100%;
+            --foreground: 222.2 84% 4.9%;
+            --muted: 210 40% 96.1%;
+            --muted-foreground: 215.4 16.3% 46.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 222.2 84% 4.9%;
+            --border: 214.3 31.8% 91.4%;
+            --input: 214.3 31.8% 91.4%;
+            --primary: 222.2 47.4% 11.2%;
+            --primary-foreground: 210 40% 98%;
+            --ring: 215 20.2% 65.1%;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background:
+                radial-gradient(circle at 20% 0%, hsl(210 40% 98%) 0%, transparent 35%),
+                radial-gradient(circle at 80% 0%, hsl(220 30% 97%) 0%, transparent 40%),
+                hsl(var(--background));
+            color: hsl(var(--foreground));
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 14px 40px;
+        }
+
+        .hero {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(8px);
+            background: hsla(0, 0%, 100%, 0.82);
+            border-bottom: 1px solid hsl(var(--border));
+        }
+
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 14px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border: 1px solid hsl(var(--border));
+            border-radius: 999px;
+            font-size: 12px;
+            color: hsl(var(--muted-foreground));
+            background: hsl(var(--background));
+        }
+
+        h1 {
+            margin: 10px 0 4px;
+            font-size: clamp(1.15rem, 2vw, 1.5rem);
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: hsl(var(--muted-foreground));
+            font-size: 0.94rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .card {
+            background: hsl(var(--card));
+            color: hsl(var(--card-foreground));
+            border: 1px solid hsl(var(--border));
+            border-radius: var(--radius);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            padding: 14px;
+            transition: box-shadow .2s ease, transform .2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .card h2 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .desc {
+            margin: 0 0 10px;
+            color: hsl(var(--muted-foreground));
+            font-size: 0.9rem;
+        }
+
+        .form-shell {
+            border: 1px solid hsl(var(--border));
+            background: hsl(210 40% 99%);
+            border-radius: calc(var(--radius) - 2px);
+            padding: 12px;
+        }
+
+        .row {
+            margin: 9px 0;
+        }
+
+        label,
+        .label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: hsl(222.2 47.4% 14%);
+            margin-right: 6px;
+        }
+
+        .inline {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 10px;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            font: inherit;
+            font-size: 0.92rem;
+            color: hsl(var(--foreground));
+            background: #fff;
+            border: 1px solid hsl(var(--input));
+            border-radius: 10px;
+            padding: 8px 10px;
+            outline: none;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus,
+        button:focus {
+            border-color: hsl(var(--ring));
+            box-shadow: 0 0 0 3px hsla(215, 20%, 65%, 0.25);
+        }
+
+        input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: hsl(var(--primary));
+            padding: 0;
+            margin: 0;
+            border-radius: 999px;
+        }
+
+        .btn {
+            border: 1px solid hsl(var(--primary));
+            background: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            cursor: pointer;
+            font-weight: 600;
+            padding: 8px 13px;
+        }
+
+        .btn:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-ghost {
+            border: 1px solid hsl(var(--border));
+            background: #fff;
+            color: hsl(var(--foreground));
+            cursor: pointer;
+            font-weight: 600;
+            padding: 8px 13px;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 0.82rem;
+            background: hsl(var(--muted));
+            border: 1px solid hsl(var(--border));
+            border-radius: 8px;
+            padding: 2px 7px;
+            color: hsl(221 39% 11%);
+        }
+
+        footer {
+            max-width: 960px;
+            margin: 0 auto;
+            color: hsl(var(--muted-foreground));
+            text-align: center;
+            padding: 6px 14px 26px;
+            font-size: 0.86rem;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 18px 10px 26px;
+            }
+
+            .card {
+                padding: 12px;
+            }
+
+            .form-shell {
+                padding: 10px;
+            }
+
+            input,
+            select,
+            textarea,
+            button {
+                width: 100%;
+            }
+
+            .inline input[type="radio"] {
+                width: 16px;
+            }
+
+            .btn,
+            .btn-ghost {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <span class="badge">Taller • Formularios HTML</span>
+            <h1>Ejercicios 1 al 12</h1>
+            <p class="subtitle">Diseño visual limpio estilo shadcn/tailwind, sin frameworks externos.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="grid">
+            <!-- EJERCICIO 1 -->
+            <section class="card" id="ej1">
+                <h2>1) &lt;input&gt; con <code>type</code>, <code>name</code> y <code>value</code></h2>
+                <p class="desc">Formulario básico con texto, número, radio, enviar y borrar.</p>
+                <form class="form-shell" action="#" method="get">
+                    <div class="row">
+                        <label for="nombre1">Nombre:</label>
+                        <input id="nombre1" type="text" name="nombre" size="40" />
+                    </div>
+                    <div class="row">
+                        <label for="nacido1">Año de nacimiento:</label>
+                        <input id="nacido1" type="number" name="nacido" min="1900" />
+                    </div>
+                    <div class="row">
+                        <span class="label">Sexo:</span>
+                        <label class="inline"><input type="radio" name="hm1" value="h" /> Hombre</label>
+                        <label class="inline"><input type="radio" name="hm1" value="m" /> Mujer</label>
+                    </div>
+                    <div class="row">
+                        <input class="btn" type="submit" value="Enviar" />
+                        <input class="btn-ghost" type="reset" value="Borrar" />
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 2 -->
+            <section class="card" id="ej2">
+                <h2>2) &lt;input required&gt;</h2>
+                <p class="desc">Campos obligatorios. Si intentas enviar vacío, el navegador valida.</p>
+                <form class="form-shell" action="#" method="post">
+                    <div class="row">
+                        <label for="nombre2">Nombre (obligatorio):</label>
+                        <input id="nombre2" type="text" name="nombre" required />
+                    </div>
+                    <div class="row">
+                        <span class="label">Sexo (obligatorio):</span>
+                        <label class="inline"><input type="radio" name="hm2" value="h" required /> Hombre</label>
+                        <label class="inline"><input type="radio" name="hm2" value="m" required /> Mujer</label>
+                    </div>
+                    <div class="row">
+                        <button class="btn" type="submit">Enviar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 3 -->
+            <section class="card" id="ej3">
+                <h2>3) &lt;input placeholder&gt;</h2>
+                <p class="desc">Texto guía dentro del campo.</p>
+                <form class="form-shell" action="#" method="get">
+                    <div class="row">
+                        <label for="apellidos3">Apellidos:</label>
+                        <input id="apellidos3" type="text" name="apellidos" size="40"
+                            placeholder="Escriba sus dos apellidos" />
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 4 -->
+            <section class="card" id="ej4">
+                <h2>4) &lt;input size&gt;</h2>
+                <p class="desc">Diferente ancho visual de campos usando <code>size</code>.</p>
+                <form class="form-shell" action="#" method="get">
+                    <div class="row">
+                        <label for="nombre4">Nombre:</label>
+                        <input id="nombre4" type="text" name="nombre" />
+                    </div>
+                    <div class="row">
+                        <label for="apellidos4">Apellidos (size 40):</label>
+                        <input id="apellidos4" type="text" name="apellidos" size="40" />
+                    </div>
+                    <div class="row">
+                        <label for="nacionalidad4">Nacionalidad (size 20):</label>
+                        <input id="nacionalidad4" type="text" name="nacionalidad" size="20" />
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 5 -->
+            <section class="card" id="ej5">
+                <h2>5) <code>maxlength</code> y <code>minlength</code></h2>
+                <p class="desc">Límites de longitud para usuario y contraseña.</p>
+                <form class="form-shell" action="#" method="post">
+                    <div class="row">
+                        <label for="usuario5">Usuario (máx. 6):</label>
+                        <input id="usuario5" type="text" name="usuario" maxlength="6" />
+                    </div>
+                    <div class="row">
+                        <label for="password5">Contraseña (mín. 6):</label>
+                        <input id="password5" type="password" name="password" minlength="6" required />
+                    </div>
+                    <div class="row">
+                        <button class="btn" type="submit">Validar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 6 -->
+            <section class="card" id="ej6">
+                <h2>6) <code>type="submit"</code></h2>
+                <p class="desc">Botón de envío del formulario.</p>
+                <form class="form-shell" action="#" method="get">
+                    <div class="row">
+                        <label for="dato6">Dato:</label>
+                        <input id="dato6" type="text" name="dato" />
+                    </div>
+                    <div class="row">
+                        <input class="btn" type="submit" value="Enviar formulario" />
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 7 -->
+            <section class="card" id="ej7">
+                <h2>7) &lt;button&gt; con imagen (&lt;img&gt;)</h2>
+                <p class="desc">Botón personalizado con ícono SVG incrustado (sin archivos externos).</p>
+                <form class="form-shell" action="#" method="post">
+                    <div class="row">
+                        <label for="correo7">Correo:</label>
+                        <input id="correo7" type="email" name="correo" placeholder="correo@ejemplo.com" />
+                    </div>
+                    <div class="row">
+                        <button type="submit" class="btn" aria-label="Enviar">
+                            <img alt="Icono enviar" width="16" height="16"
+                                style="vertical-align:-3px; margin-right:6px;"
+                                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M2 21l20-9L2 3v7l14 2-14 2z'/></svg>" />
+                            Enviar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 8 -->
+            <section class="card" id="ej8">
+                <h2>8) <code>type="password"</code></h2>
+                <p class="desc">Campo que oculta caracteres.</p>
+                <form class="form-shell" action="#" method="post">
+                    <div class="row">
+                        <label for="clave8">Contraseña:</label>
+                        <input id="clave8" type="password" name="contrasena" placeholder="******" />
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 9 -->
+            <section class="card" id="ej9">
+                <h2>9) <code>type="number"</code></h2>
+                <p class="desc">Entrada exclusiva para números.</p>
+                <form class="form-shell" action="#" method="get">
+                    <div class="row">
+                        <label for="numero9">Escriba un número:</label>
+                        <input id="numero9" type="number" name="numero" step="1" />
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 10 -->
+            <section class="card" id="ej10">
+                <h2>10) <code>type="date"</code></h2>
+                <p class="desc">Selector de fecha nativo del navegador.</p>
+                <form class="form-shell" action="#" method="get">
+                    <div class="row">
+                        <label for="fecha10">Fecha:</label>
+                        <input id="fecha10" type="date" name="fecha" />
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 11 -->
+            <section class="card" id="ej11">
+                <h2>11) &lt;textarea&gt;</h2>
+                <p class="desc">Área de texto multilínea.</p>
+                <form class="form-shell" action="#" method="post">
+                    <div class="row">
+                        <label for="texto11">Comentario:</label><br />
+                        <textarea id="texto11" name="texto" rows="4" cols="50">Escriba algo</textarea>
+                    </div>
+                </form>
+            </section>
+
+            <!-- EJERCICIO 12 -->
+            <section class="card" id="ej12">
+                <h2>12) &lt;select&gt; con &lt;option&gt;</h2>
+                <p class="desc">Lista desplegable con una opción preseleccionada.</p>
+                <form class="form-shell" action="#" method="get">
+                    <div class="row">
+                        <label for="menu12">Seleccione una opción:</label>
+                        <select id="menu12" name="menu">
+                            <option value="1">Uno</option>
+                            <option value="2">Dos</option>
+                            <option value="3" selected>Tres</option>
+                        </select>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        Archivo práctico para evidencias del taller HTML.
+    </footer>
+</body>
+
+</html>
